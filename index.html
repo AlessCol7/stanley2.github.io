@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stanley Cup Academy II 🖤💜</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800;900&family=Nunito:wght@400;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#0a0612;--void2:#0f0a1a;--card:#150f24;--card2:#110b1d;
+  --purple:#a855f7;--violet:#7c3aed;--lilac:#d8b4fe;--deep:#581c87;
+  --gold:#fbbf24;--lime:#a3e635;--coral:#fb7185;--sky:#38bdf8;--teal:#2dd4bf;
+  --muted:#7c6a9e;--text:#ece4ff;--border:rgba(168,85,247,0.18);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Nunito',sans-serif;background:var(--void);color:var(--text);min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 65% 45% at 18% 8%,rgba(168,85,247,.18) 0%,transparent 55%),radial-gradient(ellipse 55% 40% at 85% 88%,rgba(124,58,237,.14) 0%,transparent 55%),radial-gradient(ellipse 35% 25% at 50% 50%,rgba(88,28,135,.1) 0%,transparent 50%);pointer-events:none;z-index:0;animation:meshPulse 8s ease-in-out infinite;}
+@keyframes meshPulse{0%,100%{opacity:1}50%{opacity:.7}}
+.star{position:fixed;border-radius:50%;background:#fff;pointer-events:none;z-index:0;animation:twinkle ease-in-out infinite;}
+@keyframes twinkle{0%,100%{opacity:.08;transform:scale(.7)}50%{opacity:.45;transform:scale(1.1)}}
+.container{max-width:900px;margin:0 auto;padding:20px;position:relative;z-index:1;}
+
+/* HUD */
+.hud{position:sticky;top:0;z-index:100;background:rgba(10,6,18,.97);border-bottom:2px solid var(--purple);padding:10px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;backdrop-filter:blur(16px);box-shadow:0 4px 30px rgba(168,85,247,.25);}
+.hud-logo{font-family:'Syne',sans-serif;font-size:15px;font-weight:900;letter-spacing:2px;background:linear-gradient(90deg,var(--lilac),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;flex:1;}
+.hud-pill{display:flex;align-items:center;gap:5px;background:rgba(168,85,247,.08);border:1px solid rgba(168,85,247,.25);border-radius:20px;padding:4px 12px;font-size:12px;font-weight:800;}
+.val{color:var(--gold);font-family:'DM Mono',monospace;}
+.xp-bar-wrap{width:100%;height:5px;background:rgba(255,255,255,.07);border-radius:10px;overflow:hidden;}
+.xp-bar{height:100%;background:linear-gradient(90deg,var(--deep),var(--purple),var(--lilac));border-radius:10px;transition:width .5s cubic-bezier(.4,2,.6,1);box-shadow:0 0 10px var(--purple);}
+
+/* HERO */
+.hero{text-align:center;padding:52px 20px 32px;animation:fadeUp .9s ease both;}
+.ep-tag{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:4px;color:var(--muted);text-transform:uppercase;margin-bottom:14px;}
+.hero-title{font-family:'Syne',sans-serif;font-weight:900;font-size:clamp(28px,6.5vw,58px);letter-spacing:2px;line-height:1.1;background:linear-gradient(135deg,#ffffff 0%,var(--lilac) 40%,var(--purple) 80%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 30px rgba(168,85,247,.45));}
+.hero-sub{font-family:'Syne',sans-serif;font-size:13px;letter-spacing:5px;color:var(--muted);margin-top:6px;text-transform:uppercase;}
+
+/* CARDS */
+.card{background:linear-gradient(135deg,var(--card),var(--card2));border:1px solid var(--border);border-radius:18px;padding:24px;margin:14px 0;animation:fadeUp .4s ease;box-shadow:0 6px 30px rgba(0,0,0,.3);}
+.card h2{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;letter-spacing:1px;margin-bottom:14px;display:flex;align-items:center;gap:10px;color:var(--lilac);}
+.card p{line-height:1.8;font-size:15px;}
+
+/* CODE BLOCKS */
+.code-block{background:#08050f;border:1px solid rgba(168,85,247,.15);border-left:3px solid var(--purple);border-radius:12px;padding:16px 20px;font-family:'DM Mono',monospace;font-size:13.5px;line-height:2;margin:14px 0;overflow-x:auto;}
+.kw{color:#c084fc;}.fn{color:#67e8f9;}.fn2{color:var(--lime);}.str{color:var(--gold);}.num{color:#818cf8;}.cm{color:#3d2d60;font-style:italic;}.var{color:#86efac;}.op{color:var(--coral);}.cls{color:var(--sky);font-weight:700;}.self_{color:#fb923c;font-style:italic;}.ret{color:var(--gold);font-weight:600;}.key{color:var(--lilac);}
+
+/* SECTIONS */
+.section{display:none;animation:fadeUp .4s ease;}
+.section.active{display:block;}
+.level-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(168,85,247,.06);border:1px solid;border-radius:30px;padding:7px 20px;font-size:11px;font-weight:900;margin:28px 0 10px;letter-spacing:1.5px;text-transform:uppercase;font-family:'Syne',sans-serif;}
+.b1{border-color:rgba(168,85,247,.4);color:var(--purple);}
+.b2{border-color:rgba(216,180,254,.4);color:var(--lilac);}
+.b3{border-color:rgba(163,230,53,.4);color:var(--lime);}
+.b4{border-color:rgba(251,191,36,.4);color:var(--gold);}
+.b5{border-color:rgba(56,189,248,.4);color:var(--sky);}
+.section-title{font-family:'Syne',sans-serif;font-size:24px;font-weight:900;margin-bottom:6px;color:var(--lilac);letter-spacing:1px;}
+.section-subtitle{font-size:14px;color:var(--muted);margin-bottom:20px;line-height:1.6;}
+
+/* PROGRESS MAP */
+.progress-map{display:flex;align-items:center;justify-content:center;gap:0;margin:28px 0;flex-wrap:wrap;}
+.prog-node{display:flex;flex-direction:column;align-items:center;gap:5px;}
+.prog-circle{width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(168,85,247,.2);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--muted);transition:all .4s;}
+.prog-circle.done{background:rgba(168,85,247,.15);border-color:var(--purple);color:var(--purple);}
+.prog-circle.current{background:linear-gradient(135deg,var(--deep),var(--purple));border-color:var(--purple);color:#fff;animation:purplePulse 1.3s ease-in-out infinite;}
+.prog-label{font-size:9px;color:var(--muted);font-weight:800;text-align:center;max-width:62px;letter-spacing:.5px;text-transform:uppercase;}
+.prog-line{width:24px;height:2px;background:rgba(168,85,247,.1);margin-top:-22px;transition:background .4s;}
+.prog-line.done{background:var(--purple);}
+
+/* CALLOUTS */
+.callout{border-radius:12px;padding:13px 18px;margin:12px 0;font-size:14px;line-height:1.7;}
+.callout.info{background:rgba(56,189,248,.07);border-left:3px solid var(--sky);}
+.callout.tip{background:rgba(163,230,53,.07);border-left:3px solid var(--lime);color:#d4f08a;}
+.callout.warn{background:rgba(251,191,36,.07);border-left:3px solid var(--gold);color:#fde68a;}
+.attention{background:linear-gradient(135deg,rgba(168,85,247,.08),rgba(216,180,254,.08));border:2px solid rgba(168,85,247,.3);border-radius:14px;padding:16px 20px;margin:14px 0;font-size:15px;font-weight:800;line-height:1.7;position:relative;}
+.attention::before{content:'👀 READ THIS';position:absolute;top:-11px;left:16px;background:var(--void);padding:0 10px;font-size:10px;letter-spacing:2px;color:var(--purple);font-family:'Syne',sans-serif;font-weight:900;}
+
+/* QUIZZES */
+.quiz-box{border:1px solid rgba(168,85,247,.3);border-radius:18px;padding:22px;margin:14px 0;background:rgba(168,85,247,.04);position:relative;}
+.quiz-box::before{content:'🖤 QUIZ DROP';position:absolute;top:-11px;left:18px;background:var(--void);padding:0 10px;font-size:10px;font-weight:900;letter-spacing:2px;color:var(--purple);font-family:'Syne',sans-serif;}
+.quiz-question{font-size:15px;font-weight:800;margin-bottom:16px;line-height:1.6;}
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+@media(max-width:500px){.quiz-options{grid-template-columns:1fr;}}
+.quiz-option{background:rgba(255,255,255,.03);border:1.5px solid rgba(168,85,247,.12);border-radius:12px;padding:12px 16px;cursor:pointer;font-size:14px;font-weight:700;transition:all .15s;text-align:left;font-family:'Nunito',sans-serif;color:var(--text);}
+.quiz-option:hover:not(:disabled){border-color:var(--purple);background:rgba(168,85,247,.1);transform:translateY(-1px);}
+.quiz-option.correct{border-color:var(--lime);background:rgba(163,230,53,.1);color:var(--lime);}
+.quiz-option.wrong{border-color:var(--coral);background:rgba(251,113,133,.1);color:var(--coral);}
+.quiz-option:disabled{cursor:default;}
+.quiz-feedback{margin-top:14px;font-size:14px;font-weight:800;display:none;line-height:1.6;}
+.quiz-feedback.show{display:block;animation:popIn .3s ease;}
+.quiz-feedback.ok{color:var(--lime);}
+.quiz-feedback.fail{color:var(--coral);}
+.xp-burst{display:inline-block;background:linear-gradient(90deg,var(--deep),var(--purple));color:#fff;font-weight:800;font-size:11px;border-radius:20px;padding:2px 10px;margin-left:8px;font-family:'DM Mono',monospace;animation:popIn .3s ease;}
+
+/* FILL-BLANK */
+.mission{border:1.5px dashed rgba(163,230,53,.35);border-radius:18px;padding:22px;margin:14px 0;background:rgba(163,230,53,.02);position:relative;}
+.mission::before{content:'⚡ MISSION';position:absolute;top:-11px;left:18px;background:var(--void);padding:0 10px;font-size:10px;font-weight:900;letter-spacing:2px;color:var(--lime);font-family:'Syne',sans-serif;}
+.blank-input{display:inline-block;background:rgba(168,85,247,.1);border:1.5px solid rgba(168,85,247,.4);border-radius:6px;padding:1px 8px;font-family:'DM Mono',monospace;font-size:13.5px;color:var(--gold);outline:none;min-width:70px;width:auto;vertical-align:middle;transition:border-color .2s;caret-color:var(--gold);}
+.blank-input:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(168,85,247,.15);}
+.blank-input.correct{border-color:var(--lime);background:rgba(163,230,53,.1);color:var(--lime);}
+.blank-input.wrong{border-color:var(--coral);background:rgba(251,113,133,.1);color:var(--coral);animation:shake .3s ease;}
+
+/* HINT */
+.hint-btn{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid rgba(163,230,53,.3);color:var(--muted);border-radius:20px;padding:5px 14px;font-size:12px;font-weight:800;cursor:pointer;margin-top:12px;transition:all .2s;font-family:'Nunito',sans-serif;}
+.hint-btn:hover{border-color:var(--lime);color:var(--lime);}
+.hint-content{display:none;margin-top:12px;background:rgba(163,230,53,.05);border:1px solid rgba(163,230,53,.2);border-radius:10px;padding:12px 16px;font-size:14px;color:#d4f08a;line-height:1.7;}
+.hint-content.visible{display:block;animation:fadeUp .3s ease;}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:12px;padding:11px 22px;font-size:14px;font-weight:800;cursor:pointer;transition:all .15s;font-family:'Nunito',sans-serif;text-transform:uppercase;letter-spacing:.8px;}
+.btn-purple{background:linear-gradient(135deg,var(--deep),var(--purple));color:#fff;}
+.btn-purple:hover{box-shadow:0 0 24px rgba(168,85,247,.5);transform:translateY(-1px);}
+.btn-lime{background:linear-gradient(135deg,#4d7c0f,var(--lime));color:#000;}
+.btn-lime:hover{box-shadow:0 0 20px rgba(163,230,53,.4);transform:translateY(-1px);}
+.btn-gold{background:linear-gradient(135deg,#92400e,var(--gold));color:#000;}
+.btn-gold:hover{box-shadow:0 0 20px rgba(251,191,36,.4);transform:translateY(-1px);}
+.btn-ghost{background:rgba(255,255,255,.05);color:var(--muted);border:1px solid rgba(255,255,255,.1);}
+.btn-ghost:hover{background:rgba(168,85,247,.1);color:var(--purple);}
+.btn:active{transform:scale(.97);}
+.btn:disabled{opacity:.5;cursor:default;transform:none;box-shadow:none;}
+.nav-btns{display:flex;gap:12px;margin:24px 0;flex-wrap:wrap;}
+
+/* BOSS */
+.boss-wrap{border:2px solid var(--purple);border-radius:20px;padding:28px;margin:20px 0;text-align:center;background:rgba(168,85,247,.05);position:relative;}
+.boss-wrap::before{content:'🏆 GRAND FINALE';position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--void);padding:0 14px;font-size:11px;font-weight:900;letter-spacing:3px;color:var(--gold);white-space:nowrap;font-family:'Syne',sans-serif;}
+.congrats-banner{border:1px solid var(--gold);border-radius:20px;padding:28px;text-align:center;margin:20px 0;display:none;background:linear-gradient(135deg,rgba(251,191,36,.07),rgba(168,85,247,.07));}
+.congrats-banner.show{display:block;animation:popIn .5s ease;}
+
+/* SIM */
+.sim-output{font-family:'DM Mono',monospace;font-size:13px;line-height:2;padding:14px 16px;background:#08050f;border-radius:10px;margin:10px 0;min-height:44px;color:#86efac;white-space:pre-wrap;border-left:3px solid var(--purple);}
+.sim-input{background:rgba(168,85,247,.06);border:1px solid rgba(168,85,247,.25);border-radius:10px;padding:10px 16px;font-family:'DM Mono',monospace;font-size:14px;color:var(--gold);width:100%;outline:none;transition:border-color .2s;margin-top:8px;}
+.sim-input:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(168,85,247,.12);}
+.sim-input::placeholder{color:var(--muted);}
+
+/* REALISTIC CUP */
+.cup-showcase{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin:24px 0;}
+.cup-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;cursor:pointer;transition:transform .2s;}
+.cup-wrap:hover{transform:translateY(-6px);}
+.cup-label{font-family:'Syne',sans-serif;font-size:12px;font-weight:800;letter-spacing:1px;color:var(--lilac);}
+.cup-detail{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);}
+
+/* BRAIN BREAK */
+.brain-break-wrap{background:linear-gradient(135deg,rgba(168,85,247,.07),rgba(216,180,254,.07));border:2px solid rgba(168,85,247,.25);border-radius:24px;padding:32px 24px;margin:20px 0;text-align:center;position:relative;overflow:hidden;}
+.brain-break-wrap::before{content:'🧠 BRAIN BREAK TIME!';position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--void);padding:0 16px;font-size:12px;font-weight:900;letter-spacing:3px;color:var(--purple);font-family:'Syne',sans-serif;white-space:nowrap;}
+.bb-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:900;color:#fff;margin-bottom:8px;letter-spacing:2px;}
+.bb-sub{font-size:14px;color:var(--muted);margin-bottom:16px;line-height:1.6;}
+.bb-stats{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:12px 0;}
+.bb-stat{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:8px 20px;text-align:center;}
+.bb-stat-val{font-family:'Syne',sans-serif;font-size:22px;font-weight:900;color:var(--gold);}
+.bb-stat-label{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:1px;text-transform:uppercase;}
+
+/* PLATFORMER */
+.platformer{position:relative;width:100%;max-width:560px;height:260px;margin:16px auto;background:linear-gradient(180deg,rgba(88,28,135,.12) 0%,rgba(10,6,18,.8) 100%);border:1.5px solid rgba(168,85,247,.3);border-radius:18px;overflow:hidden;}
+.plat-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(10,6,18,.7);backdrop-filter:blur(3px);z-index:20;flex-direction:column;gap:12px;}
+.plat-floor{position:absolute;bottom:0;left:0;right:0;height:24px;background:linear-gradient(90deg,var(--deep),var(--violet),var(--purple));border-radius:0 0 16px 16px;box-shadow:0 -2px 10px rgba(168,85,247,.4);}
+.plat-player{position:absolute;bottom:24px;left:60px;width:36px;height:36px;z-index:10;transition:left .05s;}
+.plat-obstacle{position:absolute;bottom:24px;width:32px;height:32px;z-index:8;font-size:22px;display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:12px;background:rgba(251,113,133,.15);border:1px solid rgba(251,113,133,.3);border-radius:8px;color:var(--coral);font-weight:800;text-align:center;line-height:1.2;}
+.plat-collectible{position:absolute;z-index:8;font-size:20px;animation:bobble .6s ease-in-out infinite alternate;}
+@keyframes bobble{0%{transform:translateY(0)}100%{transform:translateY(-5px)}}
+.plat-cloud{position:absolute;font-size:22px;opacity:.2;animation:cloudDrift linear infinite;}
+@keyframes cloudDrift{0%{transform:translateX(580px)}100%{transform:translateX(-80px)}}
+#plat-score-display{font-family:'Syne',sans-serif;font-size:13px;font-weight:800;color:var(--lilac);margin-top:8px;}
+.plat-pop{position:absolute;font-family:'Syne',sans-serif;font-weight:900;font-size:16px;pointer-events:none;animation:platPop .7s ease forwards;z-index:30;color:var(--lime);}
+@keyframes platPop{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-40px) scale(1.3)}}
+
+/* DICT-CLASS ANATOMY */
+.anatomy-split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0;}
+@media(max-width:560px){.anatomy-split{grid-template-columns:1fr;}}
+.anatomy-block{background:rgba(168,85,247,.05);border:1.5px solid rgba(168,85,247,.2);border-radius:14px;padding:16px;}
+.anatomy-block h3{font-family:'Syne',sans-serif;font-size:13px;font-weight:800;letter-spacing:1px;margin-bottom:10px;}
+
+/* COMPARE TABLE */
+.cmp-table{width:100%;border-collapse:collapse;font-size:13px;margin:14px 0;}
+.cmp-table th{background:rgba(168,85,247,.12);color:var(--lilac);padding:9px 14px;text-align:left;font-family:'Syne',sans-serif;font-size:11px;letter-spacing:1px;}
+.cmp-table td{padding:10px 14px;border-bottom:1px solid rgba(168,85,247,.07);font-family:'DM Mono',monospace;font-size:12px;}
+.cmp-table tr:hover td{background:rgba(168,85,247,.04);}
+
+/* COLLECTION BUILDER */
+.collection-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin:14px 0;}
+.col-card{background:rgba(168,85,247,.06);border:1.5px solid rgba(168,85,247,.2);border-radius:14px;padding:14px;text-align:center;cursor:pointer;transition:all .2s;}
+.col-card:hover{border-color:var(--purple);background:rgba(168,85,247,.12);transform:translateY(-3px);}
+.col-card.selected{border-color:var(--lime);background:rgba(163,230,53,.08);}
+.col-card-name{font-family:'Syne',sans-serif;font-size:13px;font-weight:800;color:var(--lilac);margin-top:8px;}
+.col-card-detail{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);margin-top:4px;}
+
+/* XP POPUP */
+.xp-popup{position:fixed;top:80px;right:20px;font-family:'Syne',sans-serif;font-size:20px;font-weight:900;letter-spacing:2px;color:var(--gold);text-shadow:0 0 12px rgba(251,191,36,.6);pointer-events:none;animation:xpFlash 1.2s ease forwards;z-index:200;}
+.score-card{background:linear-gradient(135deg,var(--card),var(--card2));border:1px solid rgba(251,191,36,.2);border-radius:20px;padding:30px;text-align:center;margin-top:30px;}
+
+/* TICKER */
+.ticker{overflow:hidden;background:rgba(168,85,247,.07);border-top:1px solid rgba(168,85,247,.12);border-bottom:1px solid rgba(168,85,247,.12);padding:10px 0;margin:20px 0;}
+.ticker-inner{display:flex;gap:60px;animation:tickerMove 22s linear infinite;white-space:nowrap;}
+.ticker-item{font-family:'Syne',sans-serif;font-size:11px;letter-spacing:3px;color:var(--purple);opacity:.7;}
+@keyframes tickerMove{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+code{font-family:'DM Mono',monospace;background:rgba(168,85,247,.1);border-radius:5px;padding:1px 7px;font-size:.88em;color:var(--lilac);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes popIn{from{transform:scale(.75);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes purplePulse{0%,100%{box-shadow:0 0 10px rgba(168,85,247,.3)}50%{box-shadow:0 0 24px rgba(168,85,247,.7)}}
+@keyframes xpFlash{0%{opacity:0;transform:translateY(-8px) scale(.8)}50%{opacity:1;transform:translateY(-28px) scale(1.05)}100%{opacity:0;transform:translateY(-48px)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.float-anim{animation:float 2.8s ease-in-out infinite;}
+</style>
+</head>
+<body>
+
+<!-- HUD -->
+<div class="hud">
+  <div class="hud-logo">🖤 STANLEY CUP ACADEMY II 💜</div>
+  <div class="hud-pill">⚡ XP: <span class="val" id="xp-display">0</span></div>
+  <div class="hud-pill">❤️ <span class="val" id="lives-display" style="color:var(--coral);">♥♥♥</span></div>
+  <div class="hud-pill">LVL <span class="val" id="level-display">1</span></div>
+  <div style="width:100%"><div class="xp-bar-wrap"><div class="xp-bar" id="xp-bar" style="width:0%"></div></div></div>
+</div>
+
+<div class="container">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="ep-tag">Python Quest · Episode 9.5</div>
+  <div class="hero-title float-anim">STANLEY CUP<br>ACADEMY II</div>
+  <div class="hero-sub">Classes + Dictionaries · Ultimate Combo</div>
+
+  <!-- REALISTIC CUP ROW -->
+  <div style="display:flex;justify-content:center;gap:22px;margin:28px 0;flex-wrap:wrap;" id="hero-cup-row"></div>
+
+  <div style="background:linear-gradient(135deg,rgba(21,15,36,.95),rgba(17,11,29,.95));border:1px solid rgba(168,85,247,.22);border-radius:20px;padding:24px 28px;margin-top:10px;text-align:left;font-size:15px;line-height:1.8;box-shadow:0 8px 40px rgba(168,85,247,.1);">
+    <strong style="color:var(--purple);">🏷️ NEW SHIPMENT + NEW LEVEL!</strong><br><br>
+    You've mastered dictionaries (ep.9) and classes (ep.10). Now it's time to combine them — the most powerful pattern in Python! 🖤💜<br><br>
+    A <strong style="color:var(--purple);">class</strong> gives your cup a blueprint with methods. A <strong style="color:var(--lilac);">dictionary</strong> stores the cup's details flexibly. Put them together and you've got a fully functioning Stanley Cup inventory system — the kind real apps use!
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">CLASSES &nbsp;✦&nbsp;</span><span class="ticker-item">DICTIONARIES &nbsp;✦&nbsp;</span><span class="ticker-item">self &nbsp;✦&nbsp;</span><span class="ticker-item">__init__ &nbsp;✦&nbsp;</span><span class="ticker-item">.items() &nbsp;✦&nbsp;</span><span class="ticker-item">return &nbsp;✦&nbsp;</span><span class="ticker-item">METHODS &nbsp;✦&nbsp;</span><span class="ticker-item">ATTRIBUTES &nbsp;✦&nbsp;</span><span class="ticker-item">CLASSES &nbsp;✦&nbsp;</span><span class="ticker-item">DICTIONARIES &nbsp;✦&nbsp;</span><span class="ticker-item">self &nbsp;✦&nbsp;</span><span class="ticker-item">__init__ &nbsp;✦&nbsp;</span>
+  </div>
+</div>
+
+<!-- PROGRESS MAP -->
+<div class="progress-map">
+  <div class="prog-node"><div class="prog-circle current" id="node-1">1</div><div class="prog-label">Why Combine?</div></div>
+  <div class="prog-line" id="line-1"></div>
+  <div class="prog-node"><div class="prog-circle" id="node-2">2</div><div class="prog-label">Dict Inside Class</div></div>
+  <div class="prog-line" id="line-2"></div>
+  <div class="prog-node"><div class="prog-circle" id="node-3">🧠</div><div class="prog-label">Brain Break</div></div>
+  <div class="prog-line" id="line-3"></div>
+  <div class="prog-node"><div class="prog-circle" id="node-4">3</div><div class="prog-label">Class as Dict Value</div></div>
+  <div class="prog-line" id="line-4"></div>
+  <div class="prog-node"><div class="prog-circle" id="node-5">4</div><div class="prog-label">Full System</div></div>
+  <div class="prog-line" id="line-5"></div>
+  <div class="prog-node"><div class="prog-circle" id="node-6">🏆</div><div class="prog-label">Final Drop</div></div>
+</div>
+
+
+<!-- ═══ SECTION 1: WHY COMBINE ═══ -->
+<div class="section active" id="sec-1">
+  <div class="level-badge b1">🖤 Stage 1 — Why Use Both?</div>
+  <div class="section-title">Classes + Dictionaries — Better Together</div>
+  <div class="section-subtitle">A dictionary stores DATA. A class adds BEHAVIOUR. When your cup needs both — stored details AND the ability to do things — you need both!</div>
+
+  <div class="attention">
+    🎯 <strong>Before you scroll:</strong> You've used dictionaries to store cup data, and classes to define cup behaviour. The magic happens when you COMBINE them — either storing a dictionary INSIDE a class, or storing objects INSIDE a dictionary. Let's see both!
+  </div>
+
+  <div class="card">
+    <h2>🔍 The Problem With JUST a Dictionary</h2>
+    <p>A plain dictionary holds data but can't DO anything on its own:</p>
+    <div class="code-block">
+      <span class="cm"># Dictionary alone — data only, no behaviour:</span><br>
+      <span class="var">cup</span> = <span class="key">{"color"</span>: <span class="str">"Purple"</span>, <span class="key">"price"</span>: <span class="num">45.00</span>, <span class="key">"stock"</span>: <span class="num">3</span><span class="key">}</span><br><br>
+      <span class="cm"># To "buy" one you have to manually do this every time:</span><br>
+      <span class="var">cup</span>[<span class="str">"stock"</span>] <span class="op">-=</span> <span class="num">1</span><br>
+      <span class="kw">if</span> <span class="var">cup</span>[<span class="str">"stock"</span>] <span class="op">==</span> <span class="num">0</span>:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(<span class="str">"Sold out!"</span>)
+    </div>
+    <div class="callout warn">⚠️ This works for one cup — but for 50 cups you'd repeat this logic 50 times! That's where a class comes in.</div>
+  </div>
+
+  <div class="card">
+    <h2>💡 The Solution — A Class With a Dictionary</h2>
+    <p>The class holds the LOGIC (buy, restock, describe). The dictionary is the DATA stored inside it:</p>
+    <div class="code-block">
+      <span class="kw">class</span> <span class="cls">StanleyCup</span>:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">def</span> <span class="fn2">__init__</span>(<span class="self_">self</span>, color, price, stock):<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="self_">self</span>.details = <span class="key">{</span>  <span class="cm"># ← dictionary INSIDE the class!</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"color"</span>: color,<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"price"</span>: price,<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"stock"</span>: stock<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="key">}</span><br><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">def</span> <span class="fn2">buy</span>(<span class="self_">self</span>):<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">if</span> <span class="self_">self</span>.details[<span class="str">"stock"</span>] <span class="op">&gt;</span> <span class="num">0</span>:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="self_">self</span>.details[<span class="str">"stock"</span>] <span class="op">-=</span> <span class="num">1</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="ret">return</span> <span class="str">f"🖤 Sold! {self.details['stock']} left."</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="ret">return</span> <span class="str">"💜 Sorry — sold out!"</span><br><br>
+      <span class="var">purple_cup</span> = <span class="cls">StanleyCup</span>(<span class="str">"Purple"</span>, <span class="num">45.00</span>, <span class="num">3</span>)<br>
+      <span class="fn">print</span>(<span class="var">purple_cup</span>.<span class="fn2">buy</span>())  <span class="cm"># → 🖤 Sold! 2 left.</span>
+    </div>
+    <div class="callout tip">🟢 Now buy() logic lives INSIDE the class — write it once, use it on EVERY cup you create!</div>
+  </div>
+
+  <div class="card">
+    <h2>📊 Comparison — Dictionary vs Class vs Both</h2>
+    <table class="cmp-table">
+      <tr><th>Approach</th><th>Can store data?</th><th>Has methods?</th><th>Best for?</th></tr>
+      <tr><td style="color:var(--lilac);">Dict alone</td><td>✅ Yes</td><td>❌ No</td><td style="color:var(--muted);">Simple data storage</td></tr>
+      <tr><td style="color:var(--lilac);">Class alone</td><td>✅ Yes</td><td>✅ Yes</td><td style="color:var(--muted);">Blueprints with behaviour</td></tr>
+      <tr><td style="color:var(--lime);">Class + Dict</td><td>✅ Yes</td><td>✅ Yes</td><td style="color:var(--lime);">Flexible data + reusable logic ✨</td></tr>
+    </table>
+  </div>
+
+  <!-- INTERACTIVE — Click a Cup to Inspect it -->
+  <div class="card">
+    <h2>🔬 Click a Cup — Inspect Its Dictionary!</h2>
+    <p>Each cup is an object. Click one to see its <code>self.details</code> dictionary printed out:</p>
+    <div class="cup-showcase" id="inspect-cup-row"></div>
+    <div class="sim-output" id="inspect-output">Click a cup to inspect its object! 🖤</div>
+  </div>
+
+  <!-- QUIZ 1 -->
+  <div class="quiz-box">
+    <div class="quiz-question">🖤 QUIZ 1 — Why store a dictionary INSIDE a class instead of separate variables?</div>
+    <div class="quiz-options">
+      <button class="quiz-option" onclick="checkQuiz('q1',this,false)">A) It runs faster</button>
+      <button class="quiz-option" onclick="checkQuiz('q1',this,true)">B) It keeps all related data grouped together and lets methods act on it cleanly</button>
+      <button class="quiz-option" onclick="checkQuiz('q1',this,false)">C) Dictionaries are required inside classes</button>
+      <button class="quiz-option" onclick="checkQuiz('q1',this,false)">D) It prevents KeyErrors automatically</button>
+    </div>
+    <div class="quiz-feedback" id="q1-feedback"></div>
+  </div>
+
+  <!-- MISSION 1 -->
+  <div class="mission">
+    <p><strong style="color:var(--lime);">⚡ MISSION 1 — Store the Dictionary!</strong><br><br>Fill in the blanks to store a details dictionary inside <code>__init__</code>:</p>
+    <div class="code-block" style="font-size:14px;">
+      class StanleyCup:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;def <span id="m1-b0">____</span>(self, color, price):<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.<span id="m1-b1">____</span> = {<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"color"</span>: <span id="m1-b2">____</span>,<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"price"</span>: price<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+    </div>
+    <button class="btn btn-purple" onclick="checkMission('m1')" style="margin-top:14px;">✅ Check Answer</button>
+    <div class="quiz-feedback" id="m1-feedback"></div>
+  </div>
+
+  <div class="nav-btns">
+    <button class="btn btn-purple" onclick="goToSection(2)">✨ Next: Dict Inside Class →</button>
+  </div>
+</div>
+
+
+<!-- ═══ SECTION 2: DICT INSIDE CLASS ═══ -->
+<div class="section" id="sec-2">
+  <div class="level-badge b2">💜 Stage 2 — Methods That Use the Dictionary</div>
+  <div class="section-title">Methods Reading &amp; Writing Dictionary Values</div>
+  <div class="section-subtitle">Now that your cup's data lives in self.details, your methods can READ from it, UPDATE it, and return calculated values — all in one clean package.</div>
+
+  <div class="attention">
+    👀 <strong>STOP AND READ:</strong> To access a dictionary stored inside a class, combine both syntaxes: <code>self.details["key"]</code>. It's <code>self.details</code> (get the dict attribute) then <code>["key"]</code> (look up the key). Two steps, chained together!
+  </div>
+
+  <div class="card">
+    <h2>🔧 Full Cup Class — All Methods</h2>
+    <div class="code-block">
+      <span class="kw">class</span> <span class="cls">StanleyCup</span>:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">def</span> <span class="fn2">__init__</span>(<span class="self_">self</span>, color, size_oz, price, stock):<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="self_">self</span>.details = {<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"color"</span>: color, <span class="str">"size_oz"</span>: size_oz,<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"price"</span>: price, <span class="str">"stock"</span>: stock<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">def</span> <span class="fn2">describe</span>(<span class="self_">self</span>):   <span class="cm"># READ from the dict</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="ret">return</span> <span class="str">f"🖤 {self.details['color']} · {self.details['size_oz']}oz · £{self.details['price']}"</span><br><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">def</span> <span class="fn2">buy</span>(<span class="self_">self</span>, qty<span class="op">=</span><span class="num">1</span>):  <span class="cm"># UPDATE the dict</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">if</span> <span class="self_">self</span>.details[<span class="str">"stock"</span>] <span class="op">&gt;=</span> qty:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="self_">self</span>.details[<span class="str">"stock"</span>] <span class="op">-=</span> qty<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="ret">return</span> <span class="str">f"✅ Bought {qty}! Stock: {self.details['stock']}"</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="ret">return</span> <span class="str">"❌ Not enough stock!"</span><br><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">def</span> <span class="fn2">total_value</span>(<span class="self_">self</span>):  <span class="cm"># CALCULATE from the dict</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="ret">return</span> <span class="self_">self</span>.details[<span class="str">"price"</span>] <span class="op">*</span> <span class="self_">self</span>.details[<span class="str">"stock"</span>]
+    </div>
+  </div>
+
+  <!-- LIVE CUP SIM -->
+  <div class="card">
+    <h2>🛒 Live Cup Shop Simulator!</h2>
+    <p>Your cup object is running. Call its methods by clicking below:</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:14px 0;">
+      <button class="btn btn-purple" onclick="simMethod('describe')">🔍 cup.describe()</button>
+      <button class="btn btn-purple" onclick="simMethod('buy1')">🛒 cup.buy(1)</button>
+      <button class="btn btn-purple" onclick="simMethod('buy2')">🛒 cup.buy(2)</button>
+      <button class="btn btn-purple" onclick="simMethod('total')">💰 cup.total_value()</button>
+      <button class="btn btn-ghost" onclick="simMethod('reset')">↺ Reset Stock</button>
+    </div>
+    <div class="sim-output" id="sim-output">Click a method to call it on the cup! 🖤</div>
+  </div>
+
+  <!-- QUIZ 2 -->
+  <div class="quiz-box">
+    <div class="quiz-question">💜 QUIZ 2 — How do you access the "color" key of <code>self.details</code> inside a method?</div>
+    <div class="quiz-options">
+      <button class="quiz-option" onclick="checkQuiz('q2',this,false)">A) self["color"]</button>
+      <button class="quiz-option" onclick="checkQuiz('q2',this,false)">B) details["color"]</button>
+      <button class="quiz-option" onclick="checkQuiz('q2',this,true)">C) self.details["color"]</button>
+      <button class="quiz-option" onclick="checkQuiz('q2',this,false)">D) self.color</button>
+    </div>
+    <div class="quiz-feedback" id="q2-feedback"></div>
+  </div>
+
+  <!-- QUIZ 3 -->
+  <div class="quiz-box">
+    <div class="quiz-question">💜 QUIZ 3 — What does this return if stock starts at 2 and you call <code>cup.buy(3)</code>?</div>
+    <div class="quiz-options">
+      <button class="quiz-option" onclick="checkQuiz('q3',this,false)">A) ✅ Bought 3! Stock: -1</button>
+      <button class="quiz-option" onclick="checkQuiz('q3',this,false)">B) ✅ Bought 3! Stock: 0</button>
+      <button class="quiz-option" onclick="checkQuiz('q3',this,true)">C) ❌ Not enough stock!</button>
+      <button class="quiz-option" onclick="checkQuiz('q3',this,false)">D) KeyError</button>
+    </div>
+    <div class="quiz-feedback" id="q3-feedback"></div>
+  </div>
+
+  <!-- MISSION 2 -->
+  <div class="mission">
+    <p><strong style="color:var(--lime);">⚡ MISSION 2 — Complete the Method!</strong><br><br>Fill in the blanks to complete a <code>restock</code> method that adds to stock:</p>
+    <div class="code-block" style="font-size:14px;">
+      &nbsp;&nbsp;&nbsp;&nbsp;def restock(self, amount):<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.<span id="m2-b0">____</span>[<span class="str">"stock"</span>] <span id="m2-b1">____</span>= amount<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span id="m2-b2">____</span> f<span class="str">"💜 Restocked! Now {self.details['stock']}"</span>
+    </div>
+    <button class="btn btn-purple" onclick="checkMission('m2')" style="margin-top:14px;">✅ Check Answer</button>
+    <div class="quiz-feedback" id="m2-feedback"></div>
+  </div>
+
+  <div class="nav-btns">
+    <button class="btn btn-ghost" onclick="goToSection(1)">← Back</button>
+    <button class="btn btn-lime" onclick="goToSection(3)">🧠 BRAIN BREAK! →</button>
+  </div>
+</div>
+
+
+<!-- ═══ SECTION 3: BRAIN BREAK — PLATFORMER ═══ -->
+<div class="section" id="sec-3">
+  <div class="brain-break-wrap">
+    <div class="bb-title">🧠 CODE RUNNER!</div>
+    <div class="bb-sub">Your coder character must JUMP over error keywords (red) and COLLECT correct Python keywords (green)!<br>Press <strong>SPACE</strong> or tap the game to jump. Avoid the errors, grab the answers!</div>
+    <div class="bb-stats">
+      <div class="bb-stat"><div class="bb-stat-val" id="plat-score">0</div><div class="bb-stat-label">Score</div></div>
+      <div class="bb-stat"><div class="bb-stat-val" id="plat-lives">3</div><div class="bb-stat-label">Lives</div></div>
+      <div class="bb-stat"><div class="bb-stat-val" id="plat-best">—</div><div class="bb-stat-label">Best</div></div>
+    </div>
+
+    <div class="platformer" id="platformer" onclick="platJump()" style="cursor:pointer;">
+      <!-- clouds -->
+      <div class="plat-cloud" style="top:30px;animation-duration:18s;animation-delay:0s;">☁️</div>
+      <div class="plat-cloud" style="top:55px;animation-duration:24s;animation-delay:-9s;">☁️</div>
+      <!-- floor -->
+      <div class="plat-floor"></div>
+      <!-- player -->
+      <div class="plat-player" id="plat-player">
+        <svg width="36" height="36" viewBox="0 0 36 36">
+          <rect x="8" y="2" width="20" height="22" rx="6" fill="#a855f7"/>
+          <rect x="12" y="8" width="5" height="5" rx="2" fill="#fff"/>
+          <rect x="19" y="8" width="5" height="5" rx="2" fill="#fff"/>
+          <rect x="10" y="24" width="6" height="8" rx="3" fill="#7c3aed"/>
+          <rect x="20" y="24" width="6" height="8" rx="3" fill="#7c3aed"/>
+        </svg>
+      </div>
+      <!-- overlay -->
+      <div class="plat-overlay" id="plat-overlay">
+        <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:900;color:var(--lilac);">CODE RUNNER</div>
+        <button class="btn btn-purple" onclick="event.stopPropagation();startPlatformer()">▶ START RUNNING</button>
+      </div>
+    </div>
+    <div id="plat-score-display" style="margin-top:8px;font-family:'Syne',sans-serif;font-size:13px;color:var(--muted);">Jump over ❌ error words · Collect ✅ correct words!</div>
+
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px;">
+      <button class="btn btn-lime" onclick="startPlatformer()">🔄 Restart</button>
+      <button class="btn btn-purple" onclick="goToSection(4)">Continue Lesson →</button>
+    </div>
+  </div>
+  <div class="nav-btns">
+    <button class="btn btn-ghost" onclick="goToSection(2)">← Back</button>
+  </div>
+</div>
+
+
+<!-- ═══ SECTION 4: OBJECTS AS DICT VALUES ═══ -->
+<div class="section" id="sec-4">
+  <div class="level-badge b3">🗂️ Stage 3 — Objects Living Inside Dictionaries</div>
+  <div class="section-title">Storing Objects as Dictionary Values</div>
+  <div class="section-subtitle">The other powerful pattern: use a dictionary to ORGANISE multiple objects — like a shop catalogue where each entry IS a cup object!</div>
+
+  <div class="attention">
+    🎯 <strong>Before you scroll:</strong> You can store ANYTHING as a dictionary value — including objects! This gives you the best of both worlds: the flexible lookup of a dictionary AND all the methods of a class, accessible through one clean catalogue.
+  </div>
+
+  <div class="card">
+    <h2>📦 The Shop Catalogue Pattern</h2>
+    <div class="code-block">
+      <span class="cm"># Each value in the dict IS a StanleyCup object:</span><br>
+      <span class="var">catalogue</span> = {<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"purple-40"</span>: <span class="cls">StanleyCup</span>(<span class="str">"Purple"</span>, <span class="num">40</span>, <span class="num">45.00</span>, <span class="num">5</span>),<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"black-30"</span>:  <span class="cls">StanleyCup</span>(<span class="str">"Black"</span>,  <span class="num">30</span>, <span class="num">38.00</span>, <span class="num">3</span>),<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"gold-64"</span>:   <span class="cls">StanleyCup</span>(<span class="str">"Gold"</span>,   <span class="num">64</span>, <span class="num">55.00</span>, <span class="num">2</span>)<br>
+      }<br><br>
+      <span class="cm"># Look up a cup AND call its method in one line:</span><br>
+      <span class="fn">print</span>(<span class="var">catalogue</span>[<span class="str">"purple-40"</span>].<span class="fn2">describe</span>())<br>
+      <span class="cm"># → 🖤 Purple · 40oz · £45.0</span><br><br>
+      <span class="fn">print</span>(<span class="var">catalogue</span>[<span class="str">"gold-64"</span>].<span class="fn2">buy</span>())<br>
+      <span class="cm"># → ✅ Bought 1! Stock: 1</span>
+    </div>
+    <div class="callout info">💡 <code>catalogue["purple-40"]</code> gets the object. Then <code>.describe()</code> calls a method ON that object. Two steps in one line!</div>
+  </div>
+
+  <!-- LIVE CATALOGUE -->
+  <div class="card">
+    <h2>🗂️ Live Shop Catalogue!</h2>
+    <p>Select a cup ID and action — watch the catalogue look up the object and call its method:</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">
+      <div>
+        <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;font-family:'DM Mono',monospace;">Cup ID</div>
+        <select class="sim-input" id="cat-id" style="cursor:pointer;">
+          <option value="purple-40">purple-40 (Purple, 40oz)</option>
+          <option value="black-30">black-30 (Black, 30oz)</option>
+          <option value="gold-64">gold-64 (Gold, 64oz)</option>
+        </select>
+      </div>
+      <div>
+        <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;font-family:'DM Mono',monospace;">Method</div>
+        <select class="sim-input" id="cat-method" style="cursor:pointer;">
+          <option value="describe">describe()</option>
+          <option value="buy">buy()</option>
+          <option value="total">total_value()</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn btn-purple" onclick="runCatalogue()">▶ Run</button>
+    <div class="sim-output" id="cat-output" style="margin-top:12px;">Select a cup and method above!</div>
+  </div>
+
+  <!-- LOOP THROUGH CATALOGUE -->
+  <div class="card">
+    <h2>🔄 Looping Through the Catalogue</h2>
+    <div class="code-block">
+      <span class="kw">for</span> cup_id, cup <span class="kw">in</span> <span class="var">catalogue</span>.<span class="fn2">items</span>():<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(<span class="str">f"{cup_id}: {cup.describe()}"</span>)<br><br>
+      <span class="cm"># purple-40: 🖤 Purple · 40oz · £45.0</span><br>
+      <span class="cm"># black-30:  🖤 Black · 30oz · £38.0</span><br>
+      <span class="cm"># gold-64:   🖤 Gold · 64oz · £55.0</span>
+    </div>
+    <div class="callout tip">🟢 <code>cup_id</code> is the string key. <code>cup</code> is the actual StanleyCup OBJECT — so you can call any method on it right there in the loop!</div>
+    <button class="btn btn-purple" style="margin-top:10px;" onclick="runCatalogueLoop()">▶ Run the Loop</button>
+    <div class="sim-output" id="loop-output" style="margin-top:10px;">Click Run to see the loop output!</div>
+  </div>
+
+  <!-- QUIZ 4 -->
+  <div class="quiz-box">
+    <div class="quiz-question">🗂️ QUIZ 4 — What does <code>catalogue["black-30"].buy()</code> do?</div>
+    <div class="quiz-options">
+      <button class="quiz-option" onclick="checkQuiz('q4',this,false)">A) Prints "black-30"</button>
+      <button class="quiz-option" onclick="checkQuiz('q4',this,false)">B) Creates a new cup</button>
+      <button class="quiz-option" onclick="checkQuiz('q4',this,true)">C) Looks up the black-30 object and calls its buy() method</button>
+      <button class="quiz-option" onclick="checkQuiz('q4',this,false)">D) Crashes — can't call methods on dict values</button>
+    </div>
+    <div class="quiz-feedback" id="q4-feedback"></div>
+  </div>
+
+  <!-- MISSION 3 -->
+  <div class="mission">
+    <p><strong style="color:var(--lime);">⚡ MISSION 3 — Complete the Catalogue Loop!</strong><br><br>Fill in the blanks to loop through all cups and print their total value:</p>
+    <div class="code-block" style="font-size:14px;">
+      total = 0<br>
+      for cup_id, cup in <span id="m3-b0">____</span>.items():<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;total += cup.<span id="m3-b1">____</span>()<br>
+      print(f<span class="str">"💜 Total stock value: £{total}"</span>)
+    </div>
+    <button class="btn btn-purple" onclick="checkMission('m3')" style="margin-top:14px;">✅ Check Answer</button>
+    <div class="quiz-feedback" id="m3-feedback"></div>
+    <button class="hint-btn" onclick="toggleHint('h3')">💡 Hint</button>
+    <div class="hint-content" id="h3">🔑 The dict is called <code>catalogue</code>. The method that returns stock × price is <code>total_value()</code>!</div>
+  </div>
+
+  <div class="nav-btns">
+    <button class="btn btn-ghost" onclick="goToSection(3)">← Back</button>
+    <button class="btn btn-purple" onclick="goToSection(5)">⚡ Next: Full System →</button>
+  </div>
+</div>
+
+
+<!-- ═══ SECTION 5: FULL SYSTEM ═══ -->
+<div class="section" id="sec-5">
+  <div class="level-badge b4">🏆 Stage 4 — The Complete Inventory System</div>
+  <div class="section-title">Putting It All Together — A Real App!</div>
+  <div class="section-subtitle">Time to build the complete Stanley Cup inventory system — a class with a dictionary attribute, a catalogue dictionary of objects, loops, methods, and return values all working together.</div>
+
+  <div class="card">
+    <h2>🏗️ The Complete System</h2>
+    <div class="code-block">
+      <span class="kw">class</span> <span class="cls">StanleyCup</span>:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">def</span> <span class="fn2">__init__</span>(<span class="self_">self</span>, color, size_oz, price, stock):<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="self_">self</span>.details = {<span class="str">"color"</span>:color,<span class="str">"size_oz"</span>:size_oz,<span class="str">"price"</span>:price,<span class="str">"stock"</span>:stock}<br><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">def</span> <span class="fn2">describe</span>(<span class="self_">self</span>):<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="ret">return</span> <span class="str">f"🖤 {self.details['color']} {self.details['size_oz']}oz — £{self.details['price']}"</span><br><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">def</span> <span class="fn2">buy</span>(<span class="self_">self</span>, qty<span class="op">=</span><span class="num">1</span>):<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">if</span> <span class="self_">self</span>.details[<span class="str">"stock"</span>] <span class="op">&gt;=</span> qty:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="self_">self</span>.details[<span class="str">"stock"</span>] <span class="op">-=</span> qty<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="ret">return</span> <span class="str">f"✅ Done! {self.details['stock']} left"</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="ret">return</span> <span class="str">"❌ Not enough stock!"</span><br><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">def</span> <span class="fn2">total_value</span>(<span class="self_">self</span>):<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="ret">return</span> <span class="self_">self</span>.details[<span class="str">"price"</span>] <span class="op">*</span> <span class="self_">self</span>.details[<span class="str">"stock"</span>]<br><br>
+      <span class="cm"># Build the catalogue:</span><br>
+      <span class="var">catalogue</span> = {<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"purple-40"</span>: <span class="cls">StanleyCup</span>(<span class="str">"Purple"</span>,<span class="num">40</span>,<span class="num">45.00</span>,<span class="num">5</span>),<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"black-30"</span>:  <span class="cls">StanleyCup</span>(<span class="str">"Black"</span>,<span class="num">30</span>,<span class="num">38.00</span>,<span class="num">3</span>),<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"gold-64"</span>:   <span class="cls">StanleyCup</span>(<span class="str">"Gold"</span>,<span class="num">64</span>,<span class="num">55.00</span>,<span class="num">2</span>)<br>
+      }<br><br>
+      <span class="cm"># Print inventory report:</span><br>
+      <span class="var">grand_total</span> = <span class="num">0</span><br>
+      <span class="kw">for</span> cid, cup <span class="kw">in</span> <span class="var">catalogue</span>.<span class="fn2">items</span>():<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(<span class="str">f"{cid}: {cup.describe()} — stock value: £{cup.total_value()}"</span>)<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="var">grand_total</span> <span class="op">+=</span> cup.<span class="fn2">total_value</span>()<br>
+      <span class="fn">print</span>(<span class="str">f"💜 Grand total: £{grand_total}"</span>)
+    </div>
+  </div>
+
+  <!-- FULL INTERACTIVE SYSTEM -->
+  <div class="card">
+    <h2>🛍️ Full Live Inventory Manager!</h2>
+    <p>This is the WHOLE system running. Build your order below:</p>
+    <div id="inventory-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:14px 0;"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+      <button class="btn btn-purple" onclick="runInventoryReport()">📊 Full Report</button>
+      <button class="btn btn-ghost" onclick="resetInventory()">↺ Reset All</button>
+    </div>
+    <div class="sim-output" id="inventory-output">Click "Full Report" to see the system in action!</div>
+  </div>
+
+  <!-- QUIZ 5 -->
+  <div class="quiz-box">
+    <div class="quiz-question">🏆 QUIZ 5 — In the full system, what is <code>cup</code> inside <code>for cid, cup in catalogue.items()</code>?</div>
+    <div class="quiz-options">
+      <button class="quiz-option" onclick="checkQuiz('q5',this,false)">A) A string like "purple-40"</button>
+      <button class="quiz-option" onclick="checkQuiz('q5',this,true)">B) A full StanleyCup object with all its methods</button>
+      <button class="quiz-option" onclick="checkQuiz('q5',this,false)">C) The details dictionary</button>
+      <button class="quiz-option" onclick="checkQuiz('q5',this,false)">D) A number</button>
+    </div>
+    <div class="quiz-feedback" id="q5-feedback"></div>
+  </div>
+
+  <!-- MISSION 4 -->
+  <div class="mission">
+    <p><strong style="color:var(--lime);">⚡ MISSION 4 — Complete the Full System!</strong><br><br>Fill in the blanks to complete the inventory report loop:</p>
+    <div class="code-block" style="font-size:14px;">
+      grand_total = 0<br>
+      for cid, cup in catalogue.<span id="m4-b0">____</span>():<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;val = cup.<span id="m4-b1">____</span>()<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;grand_total <span id="m4-b2">____</span>= val<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;print(f<span class="str">"{cid}: £{val}"</span>)<br>
+      print(f<span class="str">"💜 Total: £{grand_total}"</span>)
+    </div>
+    <button class="btn btn-purple" onclick="checkMission('m4')" style="margin-top:14px;">✅ Check Answer</button>
+    <div class="quiz-feedback" id="m4-feedback"></div>
+  </div>
+
+  <div class="nav-btns">
+    <button class="btn btn-ghost" onclick="goToSection(4)">← Back</button>
+    <button class="btn btn-gold" onclick="goToSection(6)">🏆 FINAL DROP →</button>
+  </div>
+</div>
+
+
+<!-- ═══ SECTION 6: BOSS ═══ -->
+<div class="section" id="sec-6">
+  <div class="level-badge b5">🏆 Final Drop — Stage 5</div>
+
+  <div class="boss-wrap">
+    <div style="font-size:52px;margin-bottom:12px;" class="float-anim">🖤💜</div>
+    <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:900;letter-spacing:3px;color:var(--gold);margin-bottom:10px;">THE LIMITED COLLECTOR DROP</div>
+    <p style="font-size:14px;color:var(--muted);line-height:1.7;">Prove you can combine classes AND dictionaries like a pro! 4/5 correct = <span style="color:var(--gold);">🏆 Master Collector Badge!</span></p>
+  </div>
+
+  <div class="card">
+    <h2>⚡ Quick Recap</h2>
+    <div class="code-block">
+      <span class="cm"># Pattern 1: Dict INSIDE a class</span><br>
+      <span class="kw">class</span> <span class="cls">Cup</span>:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">def</span> <span class="fn2">__init__</span>(<span class="self_">self</span>, color, price):<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="self_">self</span>.details = {<span class="str">"color"</span>: color, <span class="str">"price"</span>: price}<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">def</span> <span class="fn2">describe</span>(<span class="self_">self</span>):<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="ret">return</span> <span class="self_">self</span>.details[<span class="str">"color"</span>]<br><br>
+      <span class="cm"># Pattern 2: Objects INSIDE a dict</span><br>
+      <span class="var">catalogue</span> = {<span class="str">"p40"</span>: <span class="cls">Cup</span>(<span class="str">"Purple"</span>, <span class="num">45</span>)}<br>
+      <span class="fn">print</span>(<span class="var">catalogue</span>[<span class="str">"p40"</span>].<span class="fn2">describe</span>())  <span class="cm"># → Purple</span>
+    </div>
+  </div>
+
+  <div class="quiz-box" style="border-color:rgba(251,191,36,0.35);">
+    <div class="quiz-question">🏆 DROP 1 — How do you access the "price" from self.details inside a method?</div>
+    <div class="quiz-options">
+      <button class="quiz-option" onclick="checkBoss('b1',this,false)">A) price</button>
+      <button class="quiz-option" onclick="checkBoss('b1',this,false)">B) self["price"]</button>
+      <button class="quiz-option" onclick="checkBoss('b1',this,true)">C) self.details["price"]</button>
+      <button class="quiz-option" onclick="checkBoss('b1',this,false)">D) details.price</button>
+    </div>
+    <div class="quiz-feedback" id="b1-feedback"></div>
+  </div>
+
+  <div class="quiz-box" style="border-color:rgba(251,191,36,0.35);">
+    <div class="quiz-question">🏆 DROP 2 — What does this print?<br><code>class Cup:<br>&nbsp;&nbsp;def __init__(self,c):<br>&nbsp;&nbsp;&nbsp;&nbsp;self.d={"color":c}<br>&nbsp;&nbsp;def col(self):<br>&nbsp;&nbsp;&nbsp;&nbsp;return self.d["color"]<br>x=Cup("Black")<br>print(x.col())</code></div>
+    <div class="quiz-options">
+      <button class="quiz-option" onclick="checkBoss('b2',this,true)">A) Black</button>
+      <button class="quiz-option" onclick="checkBoss('b2',this,false)">B) color</button>
+      <button class="quiz-option" onclick="checkBoss('b2',this,false)">C) {"color":"Black"}</button>
+      <button class="quiz-option" onclick="checkBoss('b2',this,false)">D) Error</button>
+    </div>
+    <div class="quiz-feedback" id="b2-feedback"></div>
+  </div>
+
+  <div class="quiz-box" style="border-color:rgba(251,191,36,0.35);">
+    <div class="quiz-question">🏆 DROP 3 — You have <code>cat = {"a": Cup("Purple", 45)}</code>. How do you call describe() on it?</div>
+    <div class="quiz-options">
+      <button class="quiz-option" onclick="checkBoss('b3',this,false)">A) cat.describe()</button>
+      <button class="quiz-option" onclick="checkBoss('b3',this,false)">B) cat["a"](describe)</button>
+      <button class="quiz-option" onclick="checkBoss('b3',this,true)">C) cat["a"].describe()</button>
+      <button class="quiz-option" onclick="checkBoss('b3',this,false)">D) Cup.describe(cat["a"])</button>
+    </div>
+    <div class="quiz-feedback" id="b3-feedback"></div>
+  </div>
+
+  <div class="quiz-box" style="border-color:rgba(251,191,36,0.35);">
+    <div class="quiz-question">🏆 DROP 4 — When looping <code>for cid, cup in catalogue.items()</code>, what type is <code>cup</code>?</div>
+    <div class="quiz-options">
+      <button class="quiz-option" onclick="checkBoss('b4',this,false)">A) A string</button>
+      <button class="quiz-option" onclick="checkBoss('b4',this,false)">B) A plain dictionary</button>
+      <button class="quiz-option" onclick="checkBoss('b4',this,true)">C) A StanleyCup object</button>
+      <button class="quiz-option" onclick="checkBoss('b4',this,false)">D) An integer</button>
+    </div>
+    <div class="quiz-feedback" id="b4-feedback"></div>
+  </div>
+
+  <div class="quiz-box" style="border-color:rgba(251,191,36,0.35);">
+    <div class="quiz-question">🏆 DROP 5 — What is the KEY advantage of combining a class with a dictionary?</div>
+    <div class="quiz-options">
+      <button class="quiz-option" onclick="checkBoss('b5',this,false)">A) It makes the code shorter always</button>
+      <button class="quiz-option" onclick="checkBoss('b5',this,true)">B) The dictionary stores flexible data, and the class adds reusable methods that act on that data</button>
+      <button class="quiz-option" onclick="checkBoss('b5',this,false)">C) Dictionaries run faster inside classes</button>
+      <button class="quiz-option" onclick="checkBoss('b5',this,false)">D) It removes the need for __init__</button>
+    </div>
+    <div class="quiz-feedback" id="b5-feedback"></div>
+  </div>
+
+  <!-- FINAL MISSION -->
+  <div class="mission" style="border-color:rgba(251,191,36,.5);">
+    <p><strong style="color:var(--gold);">🏆 FINAL MISSION — Complete the Full System!</strong><br><br>Fill in ALL the blanks:</p>
+    <div class="code-block" style="font-size:13.5px;">
+      class StanleyCup:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;def __init__(self, color, price, stock):<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.<span id="mf-b0">____</span> = {<span class="str">"color"</span>: color, <span class="str">"price"</span>: price, <span class="str">"stock"</span>: stock}<br><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;def describe(<span id="mf-b1">____</span>):<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return self.details[<span class="str">"<span id="mf-b2">____</span>"</span>]<br><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;def total_value(self):<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span id="mf-b3">____</span> self.details[<span class="str">"price"</span>] * self.details[<span class="str">"stock"</span>]<br><br>
+      catalogue = {<span class="str">"p40"</span>: StanleyCup(<span class="str">"Purple"</span>, <span class="num">45</span>, <span class="num">3</span>)}<br>
+      for cid, cup in catalogue.<span id="mf-b4">____</span>():<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;print(cup.<span id="mf-b5">____</span>())
+    </div>
+    <button class="btn btn-gold" onclick="checkMission('mf')" style="margin-top:14px;">✅ Check Final Mission</button>
+    <div class="quiz-feedback" id="mf-feedback"></div>
+  </div>
+
+  <div class="congrats-banner" id="victory-banner">
+    <div style="font-size:56px;margin-bottom:12px;" class="float-anim">🏆</div>
+    <div style="font-family:'Syne',sans-serif;font-size:24px;font-weight:900;letter-spacing:3px;color:var(--gold);">MASTER COLLECTOR BADGE EARNED!</div>
+    <div style="margin-top:12px;font-size:15px;color:var(--muted);line-height:1.7;">You can combine classes AND dictionaries — the pattern real Python apps use every day. Your collection (and your code) is legendary! 🖤💜</div>
+  </div>
+  <div class="nav-btns"><button class="btn btn-ghost" onclick="goToSection(5)">← Back</button></div>
+</div>
+
+<!-- SCORE CARD -->
+<div class="score-card">
+  <div style="font-family:'Syne',sans-serif;font-size:11px;letter-spacing:3px;color:var(--muted);margin-bottom:10px;">YOUR SCORE</div>
+  <div style="font-family:'DM Mono',monospace;font-size:50px;color:var(--gold);text-shadow:0 0 24px rgba(251,191,36,.4);" id="final-xp">0</div>
+  <div style="font-size:12px;color:var(--muted);margin-top:4px;">XP Earned</div>
+  <div id="rank-display" style="margin-top:14px;font-family:'Syne',sans-serif;font-size:16px;font-weight:900;letter-spacing:2px;color:var(--purple);"></div>
+</div>
+</div><!-- /container -->
+
+<script>
+/* ── STATE ── */
+let xp=0,lives=3,level=1;
+const maxXP=800;
+let bossAnswers={},bossCorrect=0;
+
+/* ── HUD ── */
+function gainXP(n){xp+=n;document.getElementById('xp-display').textContent=xp;document.getElementById('final-xp').textContent=xp;document.getElementById('xp-bar').style.width=Math.min(xp/maxXP*100,100)+'%';showXPPopup('+'+n+' XP ✨');level=Math.max(1,Math.floor(xp/80)+1);document.getElementById('level-display').textContent=level;updateRank();}
+function loseLife(){if(lives>0)lives--;const h=['💀','♥','♥♥','♥♥♥'];document.getElementById('lives-display').textContent=h[lives];}
+function showXPPopup(t){const el=document.createElement('div');el.className='xp-popup';el.textContent=t;document.body.appendChild(el);setTimeout(()=>el.remove(),1300);}
+function updateRank(){const ranks=[[0,'🖤 New Collector'],[100,'💜 Cup Enthusiast'],[250,'✨ Class Master'],[400,'💎 Dict Expert'],[600,'🏆 MASTER COLLECTOR!']];let r=ranks[0][1];for(const [t,l] of ranks)if(xp>=t)r=l;document.getElementById('rank-display').textContent=r;}
+
+/* ── NAV ── */
+function goToSection(n){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.getElementById('sec-'+n).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});updateProgressMap(n);gainXP(10);if(n!==3&&platActive)endPlatformer();}
+function updateProgressMap(cur){for(let i=1;i<=6;i++){const nd=document.getElementById('node-'+i),ln=document.getElementById('line-'+i);if(i<cur){if(nd)nd.className='prog-circle done';if(ln)ln.className='prog-line done';}else if(i===cur){if(nd)nd.className='prog-circle current';}else{if(nd)nd.className='prog-circle';if(ln)ln.className='prog-line';}}}
+function toggleHint(id){document.getElementById(id).classList.toggle('visible');}
+
+/* ── CUP DATA ── */
+const cupData={
+  purple:{color:'Purple',size_oz:40,price:45.00,stock:5},
+  black:{color:'Midnight',size_oz:30,price:38.00,stock:3},
+  teal:{color:'Aqua',size_oz:40,price:45.00,stock:7},
+  gold:{color:'Golden',size_oz:64,price:55.00,stock:2}
+};
+const catData={
+  'purple-40':{color:'Purple',size_oz:40,price:45.00,stock:5},
+  'black-30':{color:'Black',size_oz:30,price:38.00,stock:3},
+  'gold-64':{color:'Gold',size_oz:64,price:55.00,stock:2}
+};
+let simStock={};
+let catStock={};
+function resetSimStock(){simStock={Purple:5};}
+function resetCatStock(){catStock={'purple-40':5,'black-30':3,'gold-64':2};}
+resetSimStock();resetCatStock();
+
+/* ── REALISTIC CUP SVG RENDERER ── */
+/* Renders a photorealistic-style Stanley-style tumbler: tapered steel body,
+   gradient shading, specular highlight, rim, handle, and base ring. */
+function cupSVG(opts){
+  const {grad, ring='rgba(255,255,255,.55)', handle=null, w=64, h=94, id} = opts;
+  const uid = 'cup'+id+Math.random().toString(36).slice(2,7);
+  const [c1,c2,c3] = grad;
+  const handleColor = handle || c2;
+  return `
+  <svg width="${w}" height="${h}" viewBox="0 0 64 94" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="body-${uid}" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="${c1}"/>
+        <stop offset="38%" stop-color="${c2}"/>
+        <stop offset="62%" stop-color="${c2}"/>
+        <stop offset="100%" stop-color="${c3}"/>
+      </linearGradient>
+      <linearGradient id="shine-${uid}" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="rgba(255,255,255,0)"/>
+        <stop offset="18%" stop-color="rgba(255,255,255,.65)"/>
+        <stop offset="30%" stop-color="rgba(255,255,255,0)"/>
+        <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+      </linearGradient>
+      <linearGradient id="lidgrad-${uid}" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="${c1}"/>
+        <stop offset="100%" stop-color="${c3}"/>
+      </linearGradient>
+      <radialGradient id="top-${uid}" cx="45%" cy="35%" r="65%">
+        <stop offset="0%" stop-color="${c1}"/>
+        <stop offset="100%" stop-color="${c2}"/>
+      </radialGradient>
+    </defs>
+
+    <!-- soft ground shadow -->
+    <ellipse cx="32" cy="90" rx="17" ry="3.4" fill="rgba(0,0,0,.35)"/>
+
+    <!-- main tapered body (narrower at base, per real tumbler silhouette) -->
+    <path d="M13 20 L9 82 Q9 88 32 88 Q55 88 55 82 L51 20 Z" fill="url(#body-${uid})" stroke="rgba(0,0,0,.25)" stroke-width="0.6"/>
+    <!-- specular highlight sweep -->
+    <path d="M13 20 L9 82 Q9 88 17 88.5 L20 20 Z" fill="url(#shine-${uid})" opacity="0.9"/>
+
+    <!-- lid / straw-top cap -->
+    <rect x="10" y="9" width="44" height="12" rx="4" fill="url(#lidgrad-${uid})" stroke="rgba(0,0,0,.3)" stroke-width="0.6"/>
+    <rect x="12" y="11.5" width="40" height="3" rx="1.5" fill="rgba(255,255,255,.28)"/>
+    <!-- top opening -->
+    <ellipse cx="32" cy="9.5" rx="20" ry="4.6" fill="url(#top-${uid})" stroke="rgba(0,0,0,.2)" stroke-width="0.5"/>
+    <ellipse cx="32" cy="9.2" rx="13.5" ry="2.6" fill="rgba(0,0,0,.22)"/>
+    <!-- straw -->
+    <rect x="29.5" y="1" width="3.4" height="11" rx="1.6" fill="${ring}"/>
+
+    <!-- handle -->
+    <path d="M51 33 Q61 36 61 45 Q61 54 51 57" stroke="${handleColor}" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+    <path d="M51 33 Q61 36 61 45 Q61 54 51 57" stroke="rgba(255,255,255,.25)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+
+    <!-- base ring detail -->
+    <rect x="13" y="79" width="38" height="2.6" rx="1.3" fill="rgba(255,255,255,.18)"/>
+    <rect x="9.5" y="83.5" width="45" height="3.6" rx="1.8" fill="rgba(0,0,0,.18)"/>
+  </svg>`;
+}
+
+const CUP_STYLES = {
+  purple: {grad:['#e9d5ff','#a855f7','#581c87']},
+  black:  {grad:['#5b5b7a','#221f38','#0a0612'], ring:'rgba(255,255,255,.35)'},
+  teal:   {grad:['#ccfbf1','#2dd4bf','#0d9488']},
+  gold:   {grad:['#fff7d6','#fbbf24','#b45309']}
+};
+
+function renderHeroCups(){
+  const row=document.getElementById('hero-cup-row');
+  const order=['purple','black','teal','gold'];
+  row.innerHTML=order.map((k,i)=>`<div class="float-anim" style="animation-delay:${i*0.3}s;filter:drop-shadow(0 8px 18px rgba(168,85,247,.4));">${cupSVG({...CUP_STYLES[k], id:'hero'+k})}</div>`).join('');
+}
+
+function renderInspectCups(){
+  const row=document.getElementById('inspect-cup-row');
+  const cups=[
+    {key:'purple',label:'Purple',detail:'40oz · $45'},
+    {key:'black',label:'Midnight',detail:'30oz · $38'},
+    {key:'teal',label:'Aqua',detail:'40oz · $45'},
+    {key:'gold',label:'Golden',detail:'64oz · $55'}
+  ];
+  row.innerHTML=cups.map(c=>`
+    <div class="cup-wrap" onclick="inspectCup('${c.key}')">
+      ${cupSVG({...CUP_STYLES[c.key], w:54, h:80, id:'ins'+c.key})}
+      <div class="cup-label">${c.label}</div>
+      <div class="cup-detail">${c.detail}</div>
+    </div>`).join('');
+}
+
+/* ── INSPECT CUP ── */
+function inspectCup(id){
+  const d=cupData[id];
+  document.getElementById('inspect-output').textContent=
+`> ${id}_cup = StanleyCup("${d.color}", ${d.size_oz}, ${d.price}, ${d.stock})
+> ${id}_cup.details
+
+{
+  "color"  : "${d.color}",
+  "size_oz": ${d.size_oz},
+  "price"  : ${d.price},
+  "stock"  : ${d.stock}
+}`;
+gainXP(5);}
+
+/* ── SHOP SIM ── */
+function simMethod(m){
+  const out=document.getElementById('sim-output');
+  if(m==='reset'){resetSimStock();out.textContent='> stock reset to 5!\n\n🖤 Ready to sell again!';return;}
+  const s=simStock['Purple']||5;
+  if(m==='describe'){out.textContent=`> cup.describe()\n\n🖤 Purple · 40oz · £45.0`;}
+  else if(m==='buy1'){if(s>0){simStock['Purple']=s-1;out.textContent=`> cup.buy(1)\n\n✅ Bought 1! Stock: ${simStock['Purple']}`;}else{out.textContent='> cup.buy(1)\n\n❌ Not enough stock!';}}
+  else if(m==='buy2'){if(s>=2){simStock['Purple']=s-2;out.textContent=`> cup.buy(2)\n\n✅ Bought 2! Stock: ${simStock['Purple']}`;}else{out.textContent='> cup.buy(2)\n\n❌ Not enough stock!';}}
+  else if(m==='total'){out.textContent=`> cup.total_value()\n\n£${(45*(simStock['Purple']||0)).toFixed(2)}\n(£45 × ${simStock['Purple']||0} in stock)`;}}
+
+/* ── CATALOGUE SIM ── */
+function runCatalogue(){
+  const id=document.getElementById('cat-id').value;
+  const method=document.getElementById('cat-method').value;
+  const d=catData[id];const s=catStock[id]??d.stock;
+  let result='';
+  if(method==='describe')result=`🖤 ${d.color} · ${d.size_oz}oz · £${d.price}`;
+  else if(method==='buy'){if(s>0){catStock[id]=s-1;result=`✅ Bought 1! Stock: ${catStock[id]}`;}else result='❌ Not enough stock!';}
+  else if(method==='total')result=`£${(d.price*s).toFixed(2)} (£${d.price} × ${s})`;
+  document.getElementById('cat-output').textContent=`> catalogue["${id}"].${method}()\n\n${result}`;}
+
+async function runCatalogueLoop(){
+  resetCatStock();
+  const out=document.getElementById('loop-output');out.textContent='';
+  let text='> for cid, cup in catalogue.items():\n\n';
+  const delay=ms=>new Promise(r=>setTimeout(r,ms));
+  for(const [cid,d] of Object.entries(catData)){
+    await delay(500);const s=catStock[cid]??d.stock;
+    text+=`${cid}: 🖤 ${d.color} ${d.size_oz}oz — stock value: £${(d.price*s).toFixed(2)}\n`;
+    out.textContent=text;
+  }
+  const total=Object.entries(catData).reduce((a,[id,d])=>a+(d.price*(catStock[id]??d.stock)),0);
+  text+=`\n💜 Grand total: £${total.toFixed(2)}`;out.textContent=text;}
+
+/* ── INVENTORY SYSTEM ── */
+const invData=[
+  {id:'purple-40',color:'Purple',size_oz:40,price:45,stock:5,style:'purple'},
+  {id:'black-30',color:'Midnight',size_oz:30,price:38,stock:3,style:'black'},
+  {id:'gold-64',color:'Golden',size_oz:64,price:55,stock:2,style:'gold'},
+  {id:'teal-40',color:'Aqua',size_oz:40,price:45,stock:7,style:'teal'}
+];
+let invStock={};
+function resetInventory(){invData.forEach(d=>invStock[d.id]=d.stock);buildInventoryGrid();document.getElementById('inventory-output').textContent='Stock reset! Click Full Report to see the system.';}
+function buildInventoryGrid(){
+  const grid=document.getElementById('inventory-grid');grid.innerHTML='';
+  invData.forEach(d=>{
+    const s=invStock[d.id]??d.stock;
+    const card=document.createElement('div');card.className='col-card';
+    card.innerHTML=`
+      <div style="display:flex;justify-content:center;">${cupSVG({...CUP_STYLES[d.style], w:44, h:65, id:'inv'+d.id})}</div>
+      <div class="col-card-name">${d.color}</div>
+      <div class="col-card-detail">${d.size_oz}oz · £${d.price}</div>
+      <div class="col-card-detail" style="color:${s>0?'var(--lime)':'var(--coral)'}">Stock: ${s}</div>
+      <div style="display:flex;gap:6px;margin-top:8px;justify-content:center;">
+        <button onclick="invBuy('${d.id}')" style="background:var(--purple);border:none;border-radius:8px;padding:4px 10px;color:#fff;font-size:11px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;">Buy</button>
+        <button onclick="invRestock('${d.id}')" style="background:rgba(163,230,53,.2);border:1px solid var(--lime);border-radius:8px;padding:4px 10px;color:var(--lime);font-size:11px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;">+3</button>
+      </div>`;
+    grid.appendChild(card);
+  });}
+function invBuy(id){const s=invStock[id]??0;invStock[id]=Math.max(0,s-1);buildInventoryGrid();}
+function invRestock(id){invStock[id]=(invStock[id]??0)+3;buildInventoryGrid();}
+function runInventoryReport(){
+  let text='📊 INVENTORY REPORT\n\n';let total=0;
+  invData.forEach(d=>{const s=invStock[d.id]??d.stock;const val=d.price*s;total+=val;text+=`${d.id}: 🖤 ${d.color} ${d.size_oz}oz — stock: ${s} — value: £${val.toFixed(2)}\n`;});
+  text+=`\n💜 Grand total inventory value: £${total.toFixed(2)}`;
+  document.getElementById('inventory-output').textContent=text;}
+
+/* ── QUIZ ── */
+const QF={
+  q1:{ok:'✅ Exactly! Grouping related data in a dict inside a class keeps everything organised and lets methods act on it cleanly!',fail:'❌ The key reason is organisation + behaviour — the dict groups related data, and the class adds methods that can act on all of it!'},
+  q2:{ok:'✅ Correct! self.details gets the dictionary attribute, then ["color"] looks up the key inside it!',fail:'❌ You need both parts: self.details (gets the dict) then ["color"] (looks up the key). Chain them together!'},
+  q3:{ok:'✅ Right! stock is 2 and you want to buy 3 — the check fails so it returns the "not enough" message!',fail:'❌ The buy() method checks if stock >= qty first. 2 >= 3 is False, so it returns "❌ Not enough stock!"'},
+  q4:{ok:'✅ YES! catalogue["black-30"] retrieves the object, then .buy() calls its method!',fail:'❌ catalogue["black-30"] gets the StanleyCup object stored at that key, then .buy() calls its method — perfectly valid!'},
+  q5:{ok:'✅ Exactly! In "for cid, cup in catalogue.items()", cup IS the full object — with all its methods!',fail:'❌ cup is the VALUE stored in the catalogue dict — which is a full StanleyCup object with describe(), buy(), etc.!'}
+};
+const BF={
+  b1:{ok:'✅ self.details gets the dict attribute, ["price"] gets the value!',fail:'❌ You need self.details["price"] — self.details to get the dict, then ["price"] to get the key!'},
+  b2:{ok:'✅ "Black" is stored in d["color"] and returned — print shows it!',fail:'❌ x=Cup("Black") → self.d={"color":"Black"}. col() returns self.d["color"] = "Black". print shows Black!'},
+  b3:{ok:'✅ cat["a"] gets the object, .describe() calls its method — perfect!',fail:'❌ You need cat["a"].describe() — first get the object with cat["a"], then call the method with .describe()!'},
+  b4:{ok:'✅ cup is the VALUE in the dictionary — a full StanleyCup object!',fail:'❌ In .items(), the first variable (cid) is the key string, the second (cup) is the VALUE — a StanleyCup object!'},
+  b5:{ok:'✅ EXACTLY! The dict provides flexible data storage; the class provides reusable logic — best of both worlds!',fail:'❌ The real power: dict = flexible data storage, class = reusable methods. Together they give you data + behaviour in one clean package!'}
+};
+
+function checkQuiz(id,btn,correct){btn.parentElement.querySelectorAll('.quiz-option').forEach(b=>b.disabled=true);const fb=document.getElementById(id+'-feedback');fb.classList.add('show');if(correct){btn.classList.add('correct');fb.classList.add('ok');fb.innerHTML=QF[id].ok+' <span class="xp-burst">+20 XP</span>';gainXP(20);}else{btn.classList.add('wrong');fb.classList.add('fail');fb.textContent=QF[id].fail;loseLife();}}
+function checkBoss(id,btn,correct){btn.parentElement.querySelectorAll('.quiz-option').forEach(b=>b.disabled=true);const fb=document.getElementById(id+'-feedback');fb.classList.add('show');if(correct&&!bossAnswers[id]){btn.classList.add('correct');fb.classList.add('ok');fb.innerHTML=BF[id].ok+' <span class="xp-burst">+40 XP</span>';gainXP(40);bossAnswers[id]=true;bossCorrect++;if(bossCorrect>=4)setTimeout(()=>document.getElementById('victory-banner').classList.add('show'),600);}else if(!correct){btn.classList.add('wrong');fb.classList.add('fail');fb.textContent=BF[id].fail;loseLife();}}
+
+/* ── FILL THE BLANK ── */
+const missionAnswers={
+  m1:['__init__','details','color'],
+  m2:['details','+','return'],
+  m3:['catalogue','total_value'],
+  m4:['items','total_value','+'],
+  mf:['details','self','color','return','items','describe']
+};
+function buildBlankInputs(id){const answers=missionAnswers[id];answers.forEach((ans,i)=>{const span=document.getElementById(id+'-b'+i);if(!span)return;const inp=document.createElement('input');inp.type='text';inp.className='blank-input';inp.id=id+'-i'+i;inp.placeholder='?';inp.autocomplete='off';inp.spellcheck=false;inp.style.width=Math.max(70,ans.length*10+24)+'px';span.replaceWith(inp);});}
+function checkMission(id){const answers=missionAnswers[id];let allOk=true;answers.forEach((ans,i)=>{const inp=document.getElementById(id+'-i'+i);if(!inp)return;const ok=inp.value.trim()===ans;inp.classList.remove('correct','wrong');inp.classList.add(ok?'correct':'wrong');if(!ok)allOk=false;});const fb=document.getElementById(id+'-feedback');fb.classList.add('show');if(allOk){fb.classList.remove('fail');fb.classList.add('ok');const xpAmt=id==='mf'?60:30;fb.innerHTML='✅ PERFECT! <span class="xp-burst">+'+xpAmt+' XP</span>';gainXP(xpAmt);}else{fb.classList.remove('ok');fb.classList.add('fail');fb.textContent='❌ Some blanks need fixing — check highlighted ones!';loseLife();}}
+
+/* ── PLATFORMER ── */
+let platActive=false,platScore=0,platLives=3,platBest=null;
+let platPlayerY=0,platVY=0,platOnGround=true;
+let platObjects=[],platFrame=null,platSpawnTimer=null;
+const FLOOR_Y=0,JUMP_V=-12,GRAVITY=0.7,PLAYER_W=36,PLAYER_H=36;
+const OBS_W=32,OBS_H=32,COLLECT_SIZE=28;
+const GOOD_WORDS=['class','def','self','return','.items()','__init__'];
+const BAD_WORDS=['error','crash','bug','None','False','KeyError'];
+
+function startPlatformer(){
+  if(platFrame)cancelAnimationFrame(platFrame);
+  if(platSpawnTimer)clearInterval(platSpawnTimer);
+  platActive=true;platScore=0;platLives=3;platObjects=[];platPlayerY=0;platVY=0;platOnGround=true;
+  document.getElementById('plat-score').textContent=0;
+  document.getElementById('plat-lives').textContent=3;
+  const ov=document.getElementById('plat-overlay');if(ov)ov.remove();
+  const game=document.getElementById('platformer');
+  game.querySelectorAll('.plat-obstacle,.plat-collectible').forEach(e=>e.remove());
+  platSpawnTimer=setInterval(spawnPlatObject,1400);
+  platLoop();}
+
+function platJump(){if(!platActive)return;if(platOnGround){platVY=JUMP_V;platOnGround=false;}}
+document.addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();platJump();}});
+
+function platLoop(){
+  if(!platActive)return;
+  const player=document.getElementById('plat-player');
+  platVY+=GRAVITY;platPlayerY-=platVY;
+  if(platPlayerY<=0){platPlayerY=0;platVY=0;platOnGround=true;}
+  player.style.bottom=(24+platPlayerY)+'px';
+
+  const pLeft=60,pRight=pLeft+PLAYER_W,pBottom=24+platPlayerY,pTop=pBottom+PLAYER_H;
+  const game=document.getElementById('platformer');
+  const gameW=game.clientWidth;
+
+  platObjects.forEach((obj,i)=>{
+    obj.x-=obj.speed;
+    obj.el.style.left=obj.x+'px';
+    if(obj.x<-60){obj.el.remove();platObjects[i]=null;return;}
+    // collision
+    const oLeft=obj.x,oRight=obj.x+(obj.good?COLLECT_SIZE:OBS_W);
+    const oBottom=24,oTop=oBottom+(obj.good?COLLECT_SIZE:OBS_H);
+    if(pRight>oLeft&&pLeft<oRight&&pTop>oBottom&&pBottom<oTop){
+      if(obj.good){platScore+=10;document.getElementById('plat-score').textContent=platScore;showPlatPop(obj.x,150,'+10');gainXP(5);}
+      else{platLives--;document.getElementById('plat-lives').textContent=Math.max(0,platLives);obj.el.style.opacity='.2';if(platLives<=0){endPlatformer();return;}}
+      obj.el.remove();platObjects[i]=null;
+    }
+  });
+  platObjects=platObjects.filter(Boolean);
+  platFrame=requestAnimationFrame(platLoop);}
+
+function spawnPlatObject(){
+  if(!platActive)return;
+  const game=document.getElementById('platformer');
+  const good=Math.random()>0.45;
+  const el=document.createElement('div');
+  const x=game.clientWidth+20;
+  if(good){
+    el.className='plat-collectible';
+    el.textContent='✅';el.title=GOOD_WORDS[Math.floor(Math.random()*GOOD_WORDS.length)];
+    el.style.cssText=`left:${x}px;bottom:${40+Math.random()*80}px;font-size:22px;`;
+  }else{
+    el.className='plat-obstacle';
+    const w=BAD_WORDS[Math.floor(Math.random()*BAD_WORDS.length)];
+    el.innerHTML=`<span style="font-size:11px;color:var(--coral);">${w}</span>`;
+    el.style.cssText=`left:${x}px;`;
+  }
+  game.appendChild(el);
+  platObjects.push({el,x,good,speed:3+Math.random()*1.5});}
+
+function showPlatPop(x,y,text){
+  const game=document.getElementById('platformer');
+  const pop=document.createElement('div');pop.className='plat-pop';pop.textContent=text;
+  pop.style.cssText=`left:${x}px;bottom:${y}px;`;
+  game.appendChild(pop);setTimeout(()=>pop.remove(),700);}
+
+function endPlatformer(){
+  platActive=false;
+  if(platFrame)cancelAnimationFrame(platFrame);
+  if(platSpawnTimer)clearInterval(platSpawnTimer);
+  if(platBest===null||platScore>platBest){platBest=platScore;document.getElementById('plat-best').textContent=platBest;}
+  const game=document.getElementById('platformer');
+  const ov=document.createElement('div');ov.className='plat-overlay';ov.id='plat-overlay';
+  ov.innerHTML=`<div style="text-align:center;"><div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:900;color:var(--gold);margin-bottom:12px;">Score: ${platScore} 💜</div><button class="btn btn-purple" onclick="event.stopPropagation();startPlatformer()">🔄 Play Again</button></div>`;
+  game.appendChild(ov);
+  if(platScore>=50)gainXP(50);else if(platScore>0)gainXP(20);}
+
+/* ── STARS ── */
+for(let i=0;i<22;i++){const s=document.createElement('div');s.className='star';const sz=Math.random()*2.5+.8;s.style.cssText=`width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;animation-duration:${Math.random()*4+2}s;animation-delay:${Math.random()*6}s;`;document.body.appendChild(s);}
+
+/* ── INIT ── */
+renderHeroCups();
+renderInspectCups();
+resetInventory();
+['m1','m2','m3','m4','mf'].forEach(buildBlankInputs);
+updateRank();
+</script>
+</body>
+</html>
